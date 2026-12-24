@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; background: #0f0f0f; color: #fff; }
+      .reel-video-in-sequence-new { position: relative; width: 320px; height: 560px; margin: 12px auto; }
+      .thumb { position: absolute; inset: 0; background-size: cover; }
+      #reel-overlay-container { position: absolute; inset: 0; }
+      ytd-reel-video-renderer { display: block; height: 100%; }
+      #shorts-player video { width: 320px; height: 500px; display: block; }
+    </style>
+  </head>
+  <body>
+    <!-- Mirrors the real structure: one slot per Short, each with its
+         thumbnail as a background picture; a single renderer and player
+         that move into whichever slot is current. -->
+    <ytd-shorts>
+      <div id="shorts-inner-container">
+        <div id="0" class="reel-video-in-sequence-new">
+          <div class="thumb" style="background-image: url('https://i.ytimg.com/vi/cleanSSSSS1/oar2.jpg')"></div>
+          <div id="reel-overlay-container">
+            <ytd-reel-video-renderer>
+              <div id="shorts-player" class="html5-video-player">
+                <video playsinline></video>
+                <a class="ytp-title-link" href="https://www.youtube.com/watch?v=cleanSSSSS1"></a>
+              </div>
+              <h2 class="t" id="short-title">Pasta in thirty seconds</h2>
+            </ytd-reel-video-renderer>
+          </div>
+        </div>
+        <div id="1" class="reel-video-in-sequence-new" data-spoiler>
+          <div class="thumb" style="background-image: url('https://i.ytimg.com/vi/spoilSSSSS2/oar2.jpg')"></div>
+        </div>
+        <div id="2" class="reel-video-in-sequence-new">
+          <div class="thumb" style="background-image: url('https://i.ytimg.com/vi/cleanSSSSS3/oar2.jpg')"></div>
+        </div>
+      </div>
+    </ytd-shorts>
+
+    <script>
+      const ORDER = ['cleanSSSSS1', 'spoilSSSSS2', 'cleanSSSSS3'];
+      const TITLES = { cleanSSSSS1: 'Pasta in thirty seconds', spoilSSSSS2: 'wait for it', cleanSSSSS3: 'Folding a fitted sheet' };
+      const video = document.querySelector('video');
+      const link = document.querySelector('.ytp-title-link');
+      const overlay = document.getElementById('reel-overlay-container');
+      const canvas = document.createElement('canvas');
+      canvas.width = 180;
+      canvas.height = 320;
+      const ctx = canvas.getContext('2d');
+      let hue = 0;
+      setInterval(() => {
+        ctx.fillStyle = 'hsl(' + (hue++ % 360) + ' 60% 50%)';
+        ctx.fillRect(0, 0, 180, 320);
+      }, 100);
+      let index = 0;
+
+      function startVideo() {
+        video.srcObject = canvas.captureStream(10);
+        video.play().catch(() => {});
+      }
+
+      // Scroll to the next Short. The player switches to the new video a
+      // moment before it is moved into the new slot, which is the awkward
+      // order for a blocker.
+      window.next = function () {
+        const id = ORDER[++index];
+        link.setAttribute('href', 'https://www.youtube.com/watch?v=' + id);
+        startVideo();
+        setTimeout(() => {
+          document.getElementById(String(index)).appendChild(overlay);
+          document.getElementById('short-title').textContent = TITLES[id];
+          history.pushState({}, '', '/shorts/' + id);
+        }, 150);
+      };
+
+      window.__leaks = [];
+      window.__frames = 0;
+      (function watch() {
+        window.__frames++;
+        const playing = new URL(link.href).searchParams.get('v');
+        const vs = getComputedStyle(video);
+        if (playing.startsWith('spoil') && vs.opacity !== '0' && vs.visibility !== 'hidden') window.__leaks.push('video@' + window.__frames);
+        const thumb = document.querySelector('[data-spoiler] .thumb');
+        const ts = getComputedStyle(thumb);
+        if (ts.opacity !== '0' && ts.visibility !== 'hidden') window.__leaks.push('thumb@' + window.__frames);
+        requestAnimationFrame(watch);
+      })();
+
+      startVideo();
+    </script>
+  </body>
+</html>

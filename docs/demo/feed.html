@@ -1,0 +1,72 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Demo feed</title>
+    <style>
+      /* A made-up video site, used only for the README pictures. It borrows
+         the element names the extension's YouTube rules look for, and
+         nothing else. */
+      body { margin: 0; background: #fff; color: #16181d; font: 14px/1.4 -apple-system, 'Helvetica Neue', Arial, sans-serif; }
+      header { display: flex; align-items: center; gap: 24px; padding: 14px 28px; border-bottom: 1px solid #e8eaee; }
+      header b { font-size: 17px; letter-spacing: -0.2px; }
+      header .search { flex: 0 1 420px; height: 34px; border: 1px solid #d5d8de; border-radius: 17px; }
+      main { padding: 22px 28px 8px; }
+      #grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px 22px; }
+      ytd-rich-item-renderer, yt-lockup-view-model, ytd-comment-view-model { display: block; }
+      yt-lockup-view-model { padding-bottom: 6px; }
+      .thumb { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #eef0f3; }
+      h3 { margin: 10px 0 3px; font-size: 15px; font-weight: 600; }
+      h3 a { color: inherit; text-decoration: none; }
+      .meta { color: #6a6f7a; font-size: 13px; }
+      h2 { margin: 30px 0 12px; font-size: 16px; }
+      #comments { max-width: 720px; padding-bottom: 28px; }
+      ytd-comment-view-model { padding: 10px 12px; margin: 0 -12px 4px; }
+      .who { font-weight: 600; font-size: 13px; }
+    </style>
+  </head>
+  <body>
+    <header><b>Demo feed</b><div class="search"></div></header>
+    <main>
+      <div id="grid">
+        <ytd-rich-item-renderer><yt-lockup-view-model id="c1">
+          <a href="/watch?v=demoAAAAAA1"><img class="thumb" src="https://i.ytimg.com/vi/demoAAAAAA1/mqdefault.jpg" /></a>
+          <h3><a href="/watch?v=demoAAAAAA1">Easy sourdough bread for beginners</a></h3>
+          <div class="meta">Bake With Me · 1.2M views</div>
+        </yt-lockup-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><yt-lockup-view-model id="c2">
+          <a href="/watch?v=demoAAAAAA2"><img class="thumb" src="https://i.ytimg.com/vi/demoAAAAAA2/mqdefault.jpg" /></a>
+          <h3><a href="/watch?v=demoAAAAAA2">Avengers: Doomsday official trailer</a></h3>
+          <div class="meta">Trailer Vault · 9.8M views</div>
+        </yt-lockup-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><yt-lockup-view-model id="c3">
+          <a href="/watch?v=demoAAAAAA3"><img class="thumb" src="https://i.ytimg.com/vi/demoAAAAAA3/mqdefault.jpg" /></a>
+          <h3><a href="/watch?v=demoAAAAAA3">Ten minute desk stretch routine</a></h3>
+          <div class="meta">Move Daily · 340K views</div>
+        </yt-lockup-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><yt-lockup-view-model id="c4">
+          <a href="/watch?v=demoAAAAAA4"><img class="thumb" src="https://i.ytimg.com/vi/demoAAAAAA4/mqdefault.jpg" /></a>
+          <h3><a href="/watch?v=demoAAAAAA4">How to repot a houseplant</a></h3>
+          <div class="meta">Green Corner · 88K views</div>
+        </yt-lockup-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><yt-lockup-view-model id="c5">
+          <a href="/watch?v=demoAAAAAA5"><img class="thumb" src="https://i.ytimg.com/vi/demoAAAAAA5/mqdefault.jpg" /></a>
+          <h3><a href="/watch?v=demoAAAAAA5">you NEED to see this 😱 #d00msd4y</a></h3>
+          <div class="meta">clipzz · 2.1M views</div>
+        </yt-lockup-view-model></ytd-rich-item-renderer>
+        <ytd-rich-item-renderer><yt-lockup-view-model id="c6">
+          <a href="/watch?v=demoAAAAAA6"><img class="thumb" src="https://i.ytimg.com/vi/demoAAAAAA6/mqdefault.jpg" /></a>
+          <h3><a href="/watch?v=demoAAAAAA6">Quiet piano for a rainy afternoon</a></h3>
+          <div class="meta">Slow Keys · 510K views</div>
+        </yt-lockup-view-model></ytd-rich-item-renderer>
+      </div>
+
+      <h2>Comments</h2>
+      <div id="comments">
+        <ytd-comment-view-model id="k1"><div class="who">@breadhead</div><div>Tried this at the weekend, best crumb I have ever had.</div></ytd-comment-view-model>
+        <ytd-comment-view-model id="k2"><div class="who">@popcorn_time</div><div>ok but did anyone else just watch avengers doomsday?? that scene where</div></ytd-comment-view-model>
+        <ytd-comment-view-model id="k3"><div class="who">@slowbaker</div><div>What flour are you using here?</div></ytd-comment-view-model>
+      </div>
+    </main>
+  </body>
+</html>

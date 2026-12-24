@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Doomsday Blocker</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Doomsday Blocker</h1>
+      <label class="switch" title="Turn the shield on or off">
+        <input type="checkbox" role="switch" id="enabled" aria-label="Shield on" />
+        <span class="track" aria-hidden="true"></span>
+      </label>
+    </header>
+
+    <section class="tally" aria-live="polite">
+      <div class="bars" id="bars" aria-hidden="true"></div>
+      <p class="count" id="count"></p>
+      <p class="split" id="split"></p>
+    </section>
+
+    <section class="group">
+      <h2 id="mode-label">How much to hide</h2>
+      <div class="choice" role="radiogroup" aria-labelledby="mode-label">
+        <label><input type="radio" name="mode" value="strict" /><span>Anything Marvel</span></label>
+        <label><input type="radio" name="mode" value="focused" /><span>This film only</span></label>
+      </div>
+      <p class="hint" id="mode-hint"></p>
+    </section>
+
+    <section class="group">
+      <div class="row">
+        <label for="vision">Check pictures</label>
+        <label class="switch small">
+          <input type="checkbox" role="switch" id="vision" />
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="slider" id="sens-wrap">
+        <input type="range" id="sensitivity" min="0" max="100" step="5" aria-label="Picture sensitivity" />
+        <div class="ends"><span>hides less</span><span>hides more</span></div>
+      </div>
+      <div class="row">
+        <label for="frameWatch">Keep checking while a video plays</label>
+        <label class="switch small">
+          <input type="checkbox" role="switch" id="frameWatch" />
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <div class="row">
+        <label for="hideComments">Hide all YouTube comments</label>
+        <label class="switch small">
+          <input type="checkbox" role="switch" id="hideComments" />
+          <span class="track" aria-hidden="true"></span>
+        </label>
+      </div>
+      <p class="hint" id="health"></p>
+    </section>
+
+    <section class="group">
+      <h2><label for="term">Your own words to hide</label></h2>
+      <form class="add" id="add-form">
+        <input type="text" id="term" autocomplete="off" spellcheck="false" placeholder="a word or phrase" maxlength="60" />
+        <button type="submit">Add</button>
+      </form>
+      <ul class="terms" id="terms"></ul>
+    </section>
+
+    <footer class="foot">
+      <button type="button" id="pause" class="wide"></button>
+    </footer>
+
+    <script src="../core/defaults.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

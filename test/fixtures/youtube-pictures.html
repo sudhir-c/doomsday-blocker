@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; }
+      #grid { display: grid; grid-template-columns: repeat(3, 340px); gap: 16px; padding: 16px; }
+      ytd-rich-item-renderer, yt-lockup-view-model { display: block; }
+      img.thumb { width: 320px; height: 180px; display: block; }
+      h3 { font-size: 14px; margin: 6px 0 2px; }
+    </style>
+  </head>
+  <body>
+    <!-- Every card here has harmless words. Only the pictures differ, so
+         whatever gets covered was covered by the picture check alone. -->
+    <div id="grid">
+      <ytd-rich-item-renderer>
+        <yt-lockup-view-model id="pic-high" data-pic>
+          <a href="/watch?v=visHIGHAAA1"><img class="thumb" src="https://i.ytimg.com/vi/visHIGHAAA1/mqdefault.jpg" /></a>
+          <h3 class="t"><a href="/watch?v=visHIGHAAA1">Weekend vlog</a></h3>
+        </yt-lockup-view-model>
+      </ytd-rich-item-renderer>
+      <ytd-rich-item-renderer>
+        <yt-lockup-view-model id="pic-low">
+          <a href="/watch?v=visLOWAAAA1"><img class="thumb" src="https://i.ytimg.com/vi/visLOWAAAA1/mqdefault.jpg" /></a>
+          <h3 class="t"><a href="/watch?v=visLOWAAAA1">Morning routine</a></h3>
+        </yt-lockup-view-model>
+      </ytd-rich-item-renderer>
+      <ytd-rich-item-renderer>
+        <!-- harmless thumbnail, but one of the stills from inside the video is not -->
+        <yt-lockup-view-model id="pic-frames" data-pic>
+          <a href="/watch?v=visFRAMEAA1"><img class="thumb" src="https://i.ytimg.com/vi/visFRAMEAA1/mqdefault.jpg" /></a>
+          <h3 class="t"><a href="/watch?v=visFRAMEAA1">You will not believe this</a></h3>
+        </yt-lockup-view-model>
+      </ytd-rich-item-renderer>
+      <ytd-rich-item-renderer>
+        <!-- its pictures cannot be downloaded at all -->
+        <yt-lockup-view-model id="pic-fail" data-pic>
+          <a href="/watch?v=visFAILAAA1"><img class="thumb" src="https://i.ytimg.com/vi/visFAILAAA1/mqdefault.jpg" /></a>
+          <h3 class="t"><a href="/watch?v=visFAILAAA1">Tuesday stream highlights</a></h3>
+        </yt-lockup-view-model>
+      </ytd-rich-item-renderer>
+      <ytd-rich-item-renderer>
+        <!-- fails the first time it is asked for, then works -->
+        <yt-lockup-view-model id="pic-flaky">
+          <a href="/watch?v=visFLAKYAA1"><img class="thumb" src="https://i.ytimg.com/vi/visFLAKYAA1/mqdefault.jpg" /></a>
+          <h3 class="t"><a href="/watch?v=visFLAKYAA1">Garden tour</a></h3>
+        </yt-lockup-view-model>
+      </ytd-rich-item-renderer>
+    </div>
+
+    <script>
+      // Records whether a picture that must stay hidden was ever on screen.
+      window.__leaks = [];
+      window.__frames = 0;
+      (function watch() {
+        window.__frames++;
+        for (const img of document.querySelectorAll('[data-pic] img')) {
+          const cs = getComputedStyle(img);
+          if (cs.opacity !== '0' && cs.visibility !== 'hidden') window.__leaks.push(img.closest('[data-pic]').id + '@' + window.__frames);
+        }
+        requestAnimationFrame(watch);
+      })();
+    </script>
+  </body>
+</html>

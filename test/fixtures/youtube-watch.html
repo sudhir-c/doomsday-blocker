@@ -1,0 +1,126 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>YouTube</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; }
+      #movie_player { position: relative; width: 640px; height: 360px; background: #000; }
+      #movie_player video { width: 640px; height: 360px; display: block; }
+      ytd-watch-metadata, ytd-watch-flexy, ytd-compact-video-renderer { display: block; }
+      ytd-compact-video-renderer img { width: 168px; height: 94px; }
+    </style>
+  </head>
+  <body>
+    <ytd-app>
+      <ytd-watch-flexy>
+        <div id="player">
+          <div id="movie_player" class="html5-video-player">
+            <video playsinline></video>
+            <div class="ytp-caption-segment" id="caption"></div>
+          </div>
+        </div>
+        <ytd-watch-metadata>
+          <h1 class="t" id="title"></h1>
+          <div id="description"></div>
+        </ytd-watch-metadata>
+        <div id="secondary">
+          <ytd-compact-video-renderer id="side-clean">
+            <a href="/watch?v=cleanBBBBB1"><img src="https://i.ytimg.com/vi/cleanBBBBB1/mqdefault.jpg" /></a>
+            <span class="t">How to repot a houseplant</span>
+          </ytd-compact-video-renderer>
+        </div>
+      </ytd-watch-flexy>
+    </ytd-app>
+
+    <script>
+      const TITLES = {
+        cleanAAAAA1: 'Easy sourdough bread recipe for beginners',
+        cleanAAAAA7: 'Ten minute desk stretch routine',
+        spoilAAAAA9: 'Avengers: Doomsday final trailer',
+        visLOWAAAA1: 'Morning routine',
+      };
+      const flexy = document.querySelector('ytd-watch-flexy');
+      const video = document.querySelector('video');
+      const title = document.getElementById('title');
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 180;
+      const ctx = canvas.getContext('2d');
+      let hue = 0;
+      let still = null;
+      setInterval(() => {
+        if (still) {
+          ctx.drawImage(still, 0, 0, 320, 180);
+          // a moving corner pixel keeps the stream producing new frames
+          ctx.fillStyle = hue++ % 2 ? '#000' : '#111';
+          ctx.fillRect(0, 0, 2, 2);
+          return;
+        }
+        ctx.fillStyle = 'hsl(' + (hue++ % 360) + ' 60% 50%)';
+        ctx.fillRect(0, 0, 320, 180);
+      }, 100);
+
+      // Makes the "video" show a given picture from now on, as if the
+      // footage had cut to something else.
+      window.showPicture = function (url) {
+        return new Promise((resolve, reject) => {
+          const img = new Image();
+          img.crossOrigin = 'anonymous';
+          img.onload = () => {
+            still = img;
+            ctx.drawImage(still, 0, 0, 320, 180);
+            window.__shownAt = performance.now();
+            resolve();
+          };
+          img.onerror = reject;
+          img.src = url;
+        });
+      };
+      const firstPicture = new URLSearchParams(location.search).get('pic');
+
+      const currentId = () => new URLSearchParams(location.search).get('v');
+
+      function show(id) {
+        document.querySelector('ytd-watch-metadata').setAttribute('video-id', id);
+        title.textContent = TITLES[id] || '';
+      }
+
+      function startVideo() {
+        video.srcObject = canvas.captureStream(10);
+        video.play().catch(() => {});
+      }
+
+      // Mimics YouTube moving to another video without a page load: the
+      // address and the picture change first, the title catches up later.
+      window.navigateTo = function (id) {
+        document.dispatchEvent(new CustomEvent('yt-navigate-start'));
+        history.pushState({}, '', '/watch?v=' + id);
+        startVideo();
+        setTimeout(() => {
+          show(id);
+          document.dispatchEvent(new CustomEvent('yt-navigate-finish'));
+        }, 350);
+      };
+
+      // Frame-by-frame record of the spoiler video's picture or title being visible.
+      window.__leaks = [];
+      window.__frames = 0;
+      (function watch() {
+        window.__frames++;
+        const id = currentId();
+        if (id && id.startsWith('spoil')) {
+          const vs = getComputedStyle(video);
+          if (vs.opacity !== '0' && vs.visibility !== 'hidden') window.__leaks.push('video@' + window.__frames);
+          const ts = getComputedStyle(title);
+          if (title.textContent.includes('Doomsday') && ts.visibility !== 'hidden') window.__leaks.push('title@' + window.__frames);
+        }
+        requestAnimationFrame(watch);
+      })();
+
+      show(currentId());
+      if (firstPicture) window.showPicture(firstPicture).then(startVideo);
+      else startVideo();
+    </script>
+  </body>
+</html>

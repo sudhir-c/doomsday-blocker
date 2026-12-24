@@ -1,0 +1,83 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Instagram</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; background: #000; color: #eee; }
+      main { width: 480px; margin: 0 auto; }
+      article { display: block; margin: 16px 0; }
+      article .photo { display: block; width: 468px; height: 468px; }
+      .pfp { width: 32px; height: 32px; border-radius: 50%; }
+      #grid { display: grid; grid-template-columns: repeat(3, 150px); gap: 4px; }
+      #grid a { display: block; width: 150px; height: 150px; }
+      #grid img { width: 150px; height: 150px; }
+      .reel { width: 300px; margin: 16px 0; }
+      .reel video { display: block; width: 300px; height: 420px; background: #222; }
+      .cap { padding: 6px 0; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <article id="ig-clean">
+        <header><a href="/baker/"><img class="pfp" alt="baker's profile picture" src="https://scontent.cdninstagram.com/v/pfp1.jpg?x=1" /></a></header>
+        <div><img class="photo" alt="Photo by baker. May be an image of bread." src="https://scontent.cdninstagram.com/v/p1.jpg?sig=a" /></div>
+        <div><span>baker</span> <span class="t">fresh loaf this morning</span></div>
+        <a href="/p/CLEANpost1/">2 hours ago</a>
+      </article>
+
+      <article id="ig-caption" data-spoiler>
+        <header><a href="/fan/"><img class="pfp" alt="fan's profile picture" src="https://scontent.cdninstagram.com/v/pfp2.jpg?x=1" /></a></header>
+        <div><img class="photo" alt="Photo by fan." src="https://scontent.cdninstagram.com/v/p2.jpg?sig=b" /></div>
+        <div><span>fan</span> <span class="t">still not over that ending #avengersdoomsday</span></div>
+        <a href="/p/SPOILpost1/">1 hour ago</a>
+      </article>
+
+      <article id="ig-alt" data-spoiler>
+        <header><a href="/memes/"><img class="pfp" alt="memes's profile picture" src="https://scontent.cdninstagram.com/v/pfp3.jpg?x=1" /></a></header>
+        <div><img class="photo" alt="May be an image of text that says 'DOOMSDAY SPOILERS INSIDE'" src="https://scontent.cdninstagram.com/v/p3.jpg?sig=c" /></div>
+        <div><span>memes</span> <span class="t">wait for it</span></div>
+        <a href="/p/SPOILpost2/">3 hours ago</a>
+      </article>
+
+      <div id="grid">
+        <a id="tile-clean" href="/p/CLEANtile1/"><img alt="Photo of a beach at sunset" src="https://scontent.cdninstagram.com/v/t1.jpg?sig=d" /></a>
+        <a id="tile-spoiler" data-spoiler href="/reel/SPOILtile1/"><img alt="Avengers Doomsday poster" src="https://scontent.cdninstagram.com/v/t2.jpg?sig=e" /></a>
+        <a id="tile-clean2" href="/p/CLEANtile2/"><img alt="Photo of a dog" src="https://scontent.cdninstagram.com/v/t3.jpg?sig=f" /></a>
+      </div>
+
+      <!-- Reels have no stable markup: these must be handled by the generic fallback. -->
+      <section id="reels">
+        <div class="reel" id="reel-spoiler" data-spoiler>
+          <div class="vwrap"><video playsinline></video></div>
+          <div class="cap"><span class="t">marvel fans are not ready for this</span></div>
+        </div>
+        <div class="reel" id="reel-clean">
+          <div class="vwrap"><video playsinline></video></div>
+          <div class="cap"><span class="t">sunday reset routine</span></div>
+        </div>
+      </section>
+
+      <ul id="comments">
+        <li><span id="igc-clean">love this</span></li>
+        <li><span id="igc-spoiler" class="t" data-spoiler>bro spoiled doomsday in the comments</span></li>
+      </ul>
+    </main>
+
+    <script>
+      const canvas = document.createElement('canvas');
+      canvas.width = 300;
+      canvas.height = 420;
+      const ctx = canvas.getContext('2d');
+      let hue = 0;
+      setInterval(() => {
+        ctx.fillStyle = 'hsl(' + (hue++ % 360) + ' 60% 40%)';
+        ctx.fillRect(0, 0, 300, 420);
+      }, 100);
+      for (const v of document.querySelectorAll('video')) {
+        v.srcObject = canvas.captureStream(10);
+        v.play().catch(() => {});
+      }
+    </script>
+  </body>
+</html>

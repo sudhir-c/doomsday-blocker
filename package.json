@@ -1,0 +1,19 @@
+{
+  "name": "doomsday-blocker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Chrome extension that hides Avengers: Doomsday spoilers on YouTube and Instagram.",
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "test": "node --test test/*.test.mjs",
+    "e2e": "node test/e2e.spec.mjs",
+    "calibrate": "node scripts/calibrate.mjs",
+    "terms:add": "node scripts/terms.mjs add",
+    "terms:stats": "node scripts/terms.mjs stats"
+  },
+  "devDependencies": {
+    "@huggingface/transformers": "^4.3.2",
+    "playwright": "^1.66.0",
+    "sharp": "^0.35.6"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "model": "Xenova/clip-vit-base-patch32",
+  "dtype": "fp32",
+  "fit": "squash",
+  "useNear": false,
+  "t0": 0.7499,
+  "calibrated": {
+    "caught": 0.95,
+    "mistakes": 0.059,
+    "nearMiss": 0.789,
+    "videos": 1811
+  }
+}

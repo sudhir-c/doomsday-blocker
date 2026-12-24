@@ -1,0 +1,139 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Avengers: Doomsday reactions - YouTube</title>
+    <style>
+      body { margin: 0; font-family: sans-serif; background: #fff; }
+      #contents { display: grid; grid-template-columns: repeat(3, 330px); gap: 16px; padding: 16px; }
+      yt-lockup-view-model, ytd-comment-view-model, ytd-rich-item-renderer { display: block; }
+      yt-lockup-view-model img, yt-lockup-view-model video { display: block; width: 320px; height: 180px; }
+      .avatar { width: 36px; height: 36px; border-radius: 50%; }
+      .chip { display: inline-block; padding: 6px 10px; margin: 8px 4px; background: #eee; border-radius: 8px; }
+      ytd-comment-view-model { padding: 8px 16px; width: 600px; }
+    </style>
+  </head>
+  <body>
+    <ytd-app>
+      <div id="chips">
+        <span class="chip" id="chip-clean">Cooking</span>
+        <span class="chip t" id="chip-spoiler" data-spoiler>Doomsday</span>
+        <span class="chip" id="chip-split" data-spoiler><span class="t">Avengers</span><span class="t"> Doomsday</span></span>
+      </div>
+
+      <div id="contents">
+        <ytd-rich-item-renderer>
+          <yt-lockup-view-model id="clean">
+            <a href="/watch?v=cleanAAAAA1"><img src="https://i.ytimg.com/vi/cleanAAAAA1/mqdefault.jpg" /></a>
+            <h3><a class="t" href="/watch?v=cleanAAAAA1">Easy sourdough bread recipe for beginners</a></h3>
+            <img class="avatar" src="https://yt3.ggpht.com/a/baker=s68" />
+            <span>Bake Channel</span>
+          </yt-lockup-view-model>
+        </ytd-rich-item-renderer>
+
+        <ytd-rich-item-renderer>
+          <yt-lockup-view-model id="spoiler" data-spoiler>
+            <a href="/watch?v=spoilAAAAA1"><img src="https://i.ytimg.com/vi/spoilAAAAA1/mqdefault.jpg" /></a>
+            <h3><a class="t" href="/watch?v=spoilAAAAA1">Avengers: Doomsday ending explained</a></h3>
+            <span>Movie Channel</span>
+          </yt-lockup-view-model>
+        </ytd-rich-item-renderer>
+
+        <ytd-rich-item-renderer>
+          <yt-lockup-view-model id="disguised" data-spoiler>
+            <a href="/watch?v=spoilAAAAA2"><img src="https://i.ytimg.com/vi/spoilAAAAA2/mqdefault.jpg" /></a>
+            <h3><a class="t" href="/watch?v=spoilAAAAA2">D 0 0 M S D A Y l3aks you need to see</a></h3>
+            <span>Clips Daily</span>
+          </yt-lockup-view-model>
+        </ytd-rich-item-renderer>
+
+        <ytd-rich-item-renderer>
+          <yt-lockup-view-model id="labelonly" data-spoiler>
+            <a href="/watch?v=spoilAAAAA3" aria-label="wait for it #avengersdoomsday 12 seconds">
+              <img src="https://i.ytimg.com/vi/spoilAAAAA3/mqdefault.jpg" />
+            </a>
+            <h3><a class="t" href="/watch?v=spoilAAAAA3">wait for it</a></h3>
+          </yt-lockup-view-model>
+        </ytd-rich-item-renderer>
+
+        <ytd-rich-item-renderer>
+          <yt-lockup-view-model id="recycle">
+            <a class="link" href="/watch?v=cleanAAAAA2"><img src="https://i.ytimg.com/vi/cleanAAAAA2/mqdefault.jpg" /></a>
+            <h3><a class="t link" href="/watch?v=cleanAAAAA2">Ten minute desk stretch routine</a></h3>
+          </yt-lockup-view-model>
+        </ytd-rich-item-renderer>
+
+        <ytd-rich-item-renderer>
+          <yt-lockup-view-model id="withvideo" data-spoiler>
+            <a href="/watch?v=spoilAAAAA4"><video playsinline></video></a>
+            <h3><a class="t" href="/watch?v=spoilAAAAA4">Marvel cast reacts</a></h3>
+          </yt-lockup-view-model>
+        </ytd-rich-item-renderer>
+
+        <ytd-rich-item-renderer>
+          <yt-lockup-view-model id="cleanvideo">
+            <a href="/watch?v=cleanAAAAA3"><video playsinline></video></a>
+            <h3><a class="t" href="/watch?v=cleanAAAAA3">Relaxing rain sounds</a></h3>
+          </yt-lockup-view-model>
+        </ytd-rich-item-renderer>
+      </div>
+
+      <ytd-comments>
+        <ytd-comment-view-model id="c-clean">
+          <img class="avatar" src="https://yt3.ggpht.com/a/one=s48" />
+          <span id="content-text">this helped me so much, thank you</span>
+        </ytd-comment-view-model>
+        <ytd-comment-view-model id="c-spoiler" data-spoiler>
+          <img class="avatar" src="https://yt3.ggpht.com/a/two=s48" />
+          <span id="content-text" class="t">nobody talking about that doomsday post credit scene??</span>
+        </ytd-comment-view-model>
+      </ytd-comments>
+    </ytd-app>
+
+    <script>
+      // Two autoplaying videos fed from a canvas, so no media file is needed.
+      const canvas = document.createElement('canvas');
+      canvas.width = 320;
+      canvas.height = 180;
+      const ctx = canvas.getContext('2d');
+      let hue = 0;
+      setInterval(() => {
+        ctx.fillStyle = 'hsl(' + (hue++ % 360) + ' 60% 50%)';
+        ctx.fillRect(0, 0, 320, 180);
+      }, 100);
+      for (const v of document.querySelectorAll('video')) {
+        v.srcObject = canvas.captureStream(10);
+        v.play().catch(() => {});
+      }
+
+      // A card that arrives later, the way infinite scroll adds them.
+      setTimeout(() => {
+        const wrap = document.createElement('ytd-rich-item-renderer');
+        wrap.innerHTML =
+          '<yt-lockup-view-model id="late" data-spoiler>' +
+          '<a href="/watch?v=spoilAAAAA5"><img src="https://i.ytimg.com/vi/spoilAAAAA5/mqdefault.jpg" /></a>' +
+          '<h3><a class="t" href="/watch?v=spoilAAAAA5">MCU leak: everything we know</a></h3>' +
+          '</yt-lockup-view-model>';
+        document.getElementById('contents').appendChild(wrap);
+      }, 400);
+
+      // YouTube creates a card empty and fills it in afterwards.
+      setTimeout(() => {
+        const wrap = document.createElement('ytd-rich-item-renderer');
+        const card = document.createElement('yt-lockup-view-model');
+        card.id = 'filled';
+        card.setAttribute('data-spoiler', '');
+        wrap.appendChild(card);
+        document.getElementById('contents').appendChild(wrap);
+        setTimeout(() => {
+          card.innerHTML =
+            '<a href="/watch?v=spoilAAAAA6"><img src="https://i.ytimg.com/vi/spoilAAAAA6/mqdefault.jpg" /></a>' +
+            '<h3><a class="t" href="/watch?v=spoilAAAAA6"></a></h3>';
+          setTimeout(() => {
+            card.querySelector('.t').textContent = 'Doomsday full movie recap';
+          }, 60);
+        }, 60);
+      }, 500);
+    </script>
+  </body>
+</html>

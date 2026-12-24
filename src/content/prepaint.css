@@ -1,0 +1,119 @@
+/*
+ * Injected at document_start, before any page content exists.
+ *
+ * 1. Default-deny: every image, video and inline background picture is
+ *    invisible until the engine marks it data-dsb-m="ok".
+ * 2. Covered items: data-dsb-s="blocked" | "unk" paints a flat panel over a
+ *    card and hides everything inside it. No extra elements are added.
+ *
+ * Everything is switched off by data-dsb-off on <html>.
+ */
+
+:root {
+  --dsb-panel: #e9e9ed;
+  --dsb-accent: #6e6e78;
+  --dsb-label: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='52' viewBox='0 0 220 52'%3E%3Ctext x='110' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='14' font-weight='600' fill='%2355555e'%3EHidden: possible spoiler%3C/text%3E%3Ctext x='110' y='42' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='11.5' fill='%238a8a94'%3Epress and hold to show%3C/text%3E%3C/svg%3E");
+  --dsb-label-unk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='52' viewBox='0 0 220 52'%3E%3Ctext x='110' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='14' font-weight='600' fill='%2355555e'%3ECould not check this one%3C/text%3E%3Ctext x='110' y='42' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='11.5' fill='%238a8a94'%3Epress and hold to show%3C/text%3E%3C/svg%3E");
+  --dsb-label-ad: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='52' viewBox='0 0 220 52'%3E%3Ctext x='110' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='14' font-weight='600' fill='%2355555e'%3EHidden: possible spoiler in ad%3C/text%3E%3Ctext x='110' y='42' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='11.5' fill='%238a8a94'%3Eclears when the ad ends%3C/text%3E%3C/svg%3E");
+  --dsb-label-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='18' viewBox='0 0 200 18'%3E%3Ctext x='0' y='13' font-family='system-ui,-apple-system,sans-serif' font-size='12' font-weight='500' fill='%2377777f'%3EHidden comment · hold to show%3C/text%3E%3C/svg%3E");
+}
+
+:root[dark],
+:root[data-dsb-theme='dark'] {
+  --dsb-panel: #1f1f23;
+  --dsb-accent: #8e8e98;
+  --dsb-label: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='52' viewBox='0 0 220 52'%3E%3Ctext x='110' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='14' font-weight='600' fill='%23b4b4bc'%3EHidden: possible spoiler%3C/text%3E%3Ctext x='110' y='42' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='11.5' fill='%237c7c86'%3Epress and hold to show%3C/text%3E%3C/svg%3E");
+  --dsb-label-unk: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='52' viewBox='0 0 220 52'%3E%3Ctext x='110' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='14' font-weight='600' fill='%23b4b4bc'%3ECould not check this one%3C/text%3E%3Ctext x='110' y='42' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='11.5' fill='%237c7c86'%3Epress and hold to show%3C/text%3E%3C/svg%3E");
+  --dsb-label-ad: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='52' viewBox='0 0 220 52'%3E%3Ctext x='110' y='21' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='14' font-weight='600' fill='%23b4b4bc'%3EHidden: possible spoiler in ad%3C/text%3E%3Ctext x='110' y='42' text-anchor='middle' font-family='system-ui,-apple-system,sans-serif' font-size='11.5' fill='%237c7c86'%3Eclears when the ad ends%3C/text%3E%3C/svg%3E");
+  --dsb-label-sm: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='18' viewBox='0 0 200 18'%3E%3Ctext x='0' y='13' font-family='system-ui,-apple-system,sans-serif' font-size='12' font-weight='500' fill='%238a8a94'%3EHidden comment · hold to show%3C/text%3E%3C/svg%3E");
+}
+
+/* ---- 1. default-deny ---------------------------------------------------- */
+
+:root:not([data-dsb-off]) img:not([data-dsb-m='ok']),
+:root:not([data-dsb-off]) video:not([data-dsb-m='ok']),
+:root:not([data-dsb-off]) [style*='url(']:not([data-dsb-m='ok']) {
+  opacity: 0 !important;
+}
+
+/* ---- 2. covered cards ---------------------------------------------------- */
+
+:root:not([data-dsb-off]) [data-dsb-s='blocked'],
+:root:not([data-dsb-off]) [data-dsb-s='unk'] {
+  background-color: var(--dsb-panel) !important;
+  background-image: var(--dsb-label), linear-gradient(var(--dsb-accent), var(--dsb-accent)) !important;
+  background-repeat: no-repeat, no-repeat !important;
+  background-position: center, left bottom !important;
+  background-size: min(210px, 84%) auto, 0% 3px !important;
+  border-radius: 12px !important;
+  cursor: default !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  outline: none !important;
+  transition: none !important;
+}
+
+:root:not([data-dsb-off]) [data-dsb-s='unk'] {
+  background-image: var(--dsb-label-unk), linear-gradient(var(--dsb-accent), var(--dsb-accent)) !important;
+}
+
+:root:not([data-dsb-off]) [data-dsb-s='blocked'] *,
+:root:not([data-dsb-off]) [data-dsb-s='unk'] *,
+:root:not([data-dsb-off]) [data-dsb-s='text'] * {
+  visibility: hidden !important;
+}
+
+/* The video player: square corners, larger label. */
+:root:not([data-dsb-off]) [data-dsb-k='player'] {
+  border-radius: 0 !important;
+  background-size: min(320px, 70%) auto, 0% 4px !important;
+}
+
+:root:not([data-dsb-off]) [data-dsb-k='ad'] {
+  background-image: var(--dsb-label-ad), linear-gradient(var(--dsb-accent), var(--dsb-accent)) !important;
+}
+
+/* Comments: a slim left-aligned strip instead of a centred panel. */
+:root:not([data-dsb-off]) [data-dsb-k='comment'] {
+  background-image: var(--dsb-label-sm), linear-gradient(var(--dsb-accent), var(--dsb-accent)) !important;
+  background-position: 12px center, left bottom !important;
+  background-size: auto 18px, 0% 2px !important;
+  border-radius: 8px !important;
+}
+
+/* Hold progress: a bar grows along the bottom edge for 1.5s. */
+:root:not([data-dsb-off]) [data-dsb-h] {
+  background-size: min(210px, 84%) auto, 100% 3px !important;
+  transition: background-size 1.5s linear !important;
+}
+:root:not([data-dsb-off]) [data-dsb-k='player'][data-dsb-h] {
+  background-size: min(320px, 70%) auto, 100% 4px !important;
+}
+:root:not([data-dsb-off]) [data-dsb-k='comment'][data-dsb-h] {
+  background-size: auto 18px, 100% 2px !important;
+}
+
+/* ---- 3. loose text (comments, chips, suggestions outside any card) ------- */
+
+:root:not([data-dsb-off]) [data-dsb-s='text'] {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  text-shadow: none !important;
+  text-decoration: none !important;
+  background: var(--dsb-panel) !important;
+  border-radius: 4px !important;
+  cursor: default !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+:root:not([data-dsb-off]) [data-dsb-s='text'][data-dsb-h] {
+  background: var(--dsb-accent) !important;
+  transition: background-color 1.5s linear !important;
+}
+
+/* ---- 4. optional: hide every YouTube comment ---------------------------- */
+
+:root[data-dsb-nocomments]:not([data-dsb-off]) ytd-comments,
+:root[data-dsb-nocomments]:not([data-dsb-off]) ytd-engagement-panel-section-list-renderer[target-id*='comment'] {
+  display: none !important;
+}
